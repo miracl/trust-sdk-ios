@@ -2140,7 +2140,7 @@
 			repositoryURL = "https://github.com/vapor/jwt-kit.git";
 			requirement = {
 				kind = exactVersion;
-				version = 4.13.4;
+				version = 5.9.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

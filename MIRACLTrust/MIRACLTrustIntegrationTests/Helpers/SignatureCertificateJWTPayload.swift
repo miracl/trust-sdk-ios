@@ -5,7 +5,7 @@ struct SignatureCertificateJWTPayload: JWTPayload {
     var exp: ExpirationClaim
     var hash: String
 
-    func verify(using _: JWTKit.JWTSigner) throws {
+    func verify(using _: some JWTAlgorithm) async throws {
         try exp.verifyNotExpired()
     }
 }

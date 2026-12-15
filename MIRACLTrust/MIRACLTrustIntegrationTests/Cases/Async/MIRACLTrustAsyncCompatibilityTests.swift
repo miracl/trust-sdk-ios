@@ -76,9 +76,10 @@ struct MIRACLTrustAsyncCompatibilityTests {
         }
         let jwksURL = try #require(URL(string: "\(projectURLCUV)/.well-known/jwks"))
         let jwks = try String(contentsOf: jwksURL)
-        let signers = JWTSigners()
-        try signers.use(jwksJSON: jwks)
-        let payload = try signers.verify(jwt, as: AuthenticationJWTPayload.self)
+
+        let keys = try await JWTKeyCollection().add(jwksJSON: jwks)
+        let payload = try await keys.verify(jwt, as: AuthenticationJWTPayload.self)
+
         #expect(payload.sub.value == userId)
         #expect(payload.aud.value.contains(projectIdCUV))
     }

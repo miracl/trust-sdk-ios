@@ -5,7 +5,7 @@ struct AuthenticationJWTPayload: JWTPayload {
     var sub: SubjectClaim
     var exp: ExpirationClaim
 
-    func verify(using _: JWTKit.JWTSigner) throws {
+    func verify(using _: some JWTAlgorithm) async throws {
         try exp.verifyNotExpired()
     }
 }

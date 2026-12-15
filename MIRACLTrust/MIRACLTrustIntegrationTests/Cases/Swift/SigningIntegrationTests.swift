@@ -117,9 +117,9 @@ class SigningIntegrationTests: XCTestCase {
         )
 
         let jwks = try String(contentsOf: XCTUnwrap(URL(string: "\(projectURL)/dvs/jwks")))
-        let signers = JWTSigners()
-        try signers.use(jwksJSON: jwks)
-        let payload = try signers.verify(verifySigningResponse.certificate, as: SignatureCertificateJWTPayload.self)
+
+        let keys = try await JWTKeyCollection().add(jwksJSON: jwks)
+        let payload = try await keys.verify(XCTUnwrap(verifySigningResponse.certificate), as: SignatureCertificateJWTPayload.self)
 
         XCTAssertEqual(messageHash.hex, payload.hash)
     }
@@ -168,9 +168,9 @@ class SigningIntegrationTests: XCTestCase {
         )
 
         let jwks = try String(contentsOf: XCTUnwrap(URL(string: "\(projectURL)/dvs/jwks")))
-        let signers = JWTSigners()
-        try signers.use(jwksJSON: jwks)
-        let payload = try signers.verify(verifySigningResponse.certificate, as: SignatureCertificateJWTPayload.self)
+
+        let keys = try await JWTKeyCollection().add(jwksJSON: jwks)
+        let payload = try await keys.verify(XCTUnwrap(verifySigningResponse.certificate), as: SignatureCertificateJWTPayload.self)
 
         XCTAssertEqual(signature.signatureHash, payload.hash)
     }
@@ -235,9 +235,9 @@ class SigningIntegrationTests: XCTestCase {
         )
 
         let jwks = try String(contentsOf: XCTUnwrap(URL(string: "\(projectURL)/dvs/jwks")))
-        let signers = JWTSigners()
-        try signers.use(jwksJSON: jwks)
-        let payload = try signers.verify(verifySigningResponse.certificate, as: SignatureCertificateJWTPayload.self)
+
+        let keys = try await JWTKeyCollection().add(jwksJSON: jwks)
+        let payload = try await keys.verify(XCTUnwrap(verifySigningResponse.certificate), as: SignatureCertificateJWTPayload.self)
 
         XCTAssertEqual(messageHash.hex, payload.hash)
     }
