@@ -90,9 +90,9 @@ class AuthenticationIntegrationTests: XCTestCase {
         XCTAssertNotNil(jwt)
 
         let jwks = try String(contentsOf: XCTUnwrap(URL(string: "\(projectURL)/.well-known/jwks")))
-        let signers = JWTSigners()
-        try signers.use(jwksJSON: jwks)
-        let payload = try signers.verify(XCTUnwrap(jwt), as: AuthenticationJWTPayload.self)
+
+        let keys = try await JWTKeyCollection().add(jwksJSON: jwks)
+        let payload = try await keys.verify(XCTUnwrap(jwt), as: AuthenticationJWTPayload.self)
 
         XCTAssertEqual(payload.sub.value, userId)
         XCTAssertTrue(payload.aud.value.contains(projectId))
