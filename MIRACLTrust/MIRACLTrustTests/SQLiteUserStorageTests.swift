@@ -168,6 +168,24 @@ class SQLiteUserStorageTests: XCTestCase {
         XCTAssertEqual(userFromDB.publicKey, user.publicKey)
     }
 
+    func testAddExistingUserError() throws {
+        let user = createUserDTO()
+
+        try storage.add(user: user)
+        XCTAssertEqual(try storage.all().count, 1)
+
+        XCTAssertThrowsError(try storage.add(user: user)) { error in
+            XCTAssertTrue(error is SQLiteUserStorageError)
+            if case let SQLiteUserStorageError.sqliteQueryError(message: message) = error {
+                XCTAssertEqual(message, "UNIQUE constraint failed: User.userId, User.projectId")
+            } else {
+                XCTFail("Error is not as expected")
+            }
+        }
+
+        XCTAssertEqual(try storage.all().count, 1)
+    }
+
     // MARK: `delete` method test
 
     func testDeleteUser() throws {
