@@ -223,6 +223,11 @@ final class SQLiteHelper: @unchecked Sendable {
             guard dbOperationResult == SQLITE_DONE else {
                 throw SQLiteUserStorageError.sqliteQueryError(message: getErrorMessage())
             }
+
+            let changedRows = sqlite3_changes(database)
+            if changedRows == 0 {
+                throw SQLiteUserStorageError.sqliteQueryError(message: getErrorMessage())
+            }
         }
     }
 
