@@ -1,3 +1,3 @@
 public enum MIRACLTrustVersion {
-    public static let current = "1.22.0"
+    public static let current = "1.22.1"
 }
